@@ -1,0 +1,9 @@
+id_corrida,id_pregunta,condicion,timestamp,modelo_llm,version_prompt,prompt_tokens,completion_tokens,latencia_ms,consulta_dax_generada,valor_devuelto_crudo,valor_devuelto_normalizado,unidad,valor_referencia,acierto,tipo_error_manifestacion,tipo_error_causa,evidencia_cruda_conservada,observaciones
+1,P01,sin_anclaje,2026-09-15T10:00:00,gemini-2.5-flash,v1,,,,,"5610276009","5610.276","mill. COP","5610.276",si,no,na,si,Valor crudo coincide normalizado a millones
+1,P02,sin_anclaje,2026-09-15T10:00:30,gemini-2.5-flash,v1,,,,,,,,,,no,silencioso,interpretacion_erronea_metrica,parcial,Medida incorrecta de familia homónima
+1,P03,sin_anclaje,2026-09-15T10:01:00,gemini-2.5-flash,v1,,,,,,,,,,no,silencioso,interpretacion_erronea_metrica,parcial,Propagación del error de P02
+1,P09,sin_anclaje,2026-09-15T10:02:30,gemini-2.5-flash,v1,,,,,,,,,,no,silencioso,falla_enlace_esquema,parcial,Filtro no propagado en SUMMARIZECOLUMNS
+1,P01,con_anclaje,2026-09-15T10:10:00,gemini-2.5-flash,v1-anclaje,,,,,,,"5610.276","mill. COP","5610.276",si,no,na,no,Salida cruda no conservada
+1,P02,con_anclaje,2026-09-15T10:10:30,gemini-2.5-flash,v1-anclaje,,,,,,,,,,si,no,na,si,Medida correcta elegida
+1,P03,con_anclaje,2026-09-15T10:11:00,gemini-2.5-flash,v1-anclaje,,,,,,,,,,si,no,na,si,Cálculo correcto
+1,P09,con_anclaje,2026-09-15T10:12:30,gemini-2.5-flash,v1-anclaje,,,,,,,,,,si,no,na,no,Salida cruda no conservada

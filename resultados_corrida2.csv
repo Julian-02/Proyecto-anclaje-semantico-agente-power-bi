@@ -1,0 +1,5 @@
+id_corrida,id_pregunta,condicion,timestamp,modelo_llm,version_prompt,prompt_tokens,completion_tokens,latencia_ms,consulta_dax_generada,valor_devuelto_crudo,valor_devuelto_normalizado,unidad,valor_referencia,acierto,tipo_error_manifestacion,tipo_error_causa,evidencia_cruda_conservada,observaciones
+2,P01,con_anclaje,2026-12-03T14:00:00,gemini-flash-latest,v2-anclaje,,,,,"5610276009","5610.276","mill. COP","5610.276",si,no,na,si,Repetición 1
+2,P02,con_anclaje,2026-12-03T14:00:30,gemini-flash-latest,v2-anclaje,,,,,,,,,,si,no,na,si,Repetición 1
+2,P03,con_anclaje,2026-12-03T14:01:00,gemini-flash-latest,v2-anclaje,,,,,,,,,,si,no,na,si,Repetición 1
+2,P09,con_anclaje,2026-12-03T14:02:30,gemini-flash-latest,v2-anclaje,,,,,,,,,,no,silencioso,falla_enlace_esquema,parcial,Reaparece filtro no propagado

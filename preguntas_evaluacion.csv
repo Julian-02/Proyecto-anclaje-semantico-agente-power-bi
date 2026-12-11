@@ -1,0 +1,13 @@
+id_pregunta,enunciado,categoria,medida_esperada,valor_referencia,unidad,notas
+P01,¿Cuál es el presupuesto total aprobado para 2026?,presupuesto,Presupuesto_Total,5610.276,mill. COP,Valor crudo motor 5.610.276.009 COP
+P02,¿Cuál es el presupuesto acumulado total a la fecha?,presupuesto,Presupuesto_Acumulado,,mill. COP,Familia homónima con Real_Acumulado
+P03,¿Cuál es el porcentaje de ejecución a la fecha?,ejecucion,Pct_Ejecucion,,%,Depende de P02
+P04,¿Cuánto se ha ejecutado del presupuesto en inversiones?,ejecucion,Real_Acumulado_Inversiones,,mill. COP,
+P05,¿Cuál es la variación mensual de la ejecución?,ejecucion,Variacion_Ejecucion,,mill. COP,
+P06,¿Qué proyectos tienen mayor desviación presupuestal?,desviacion,Desviacion_Por_Proyecto,,mill. COP,Respuesta tipo lista
+P07,¿Cuál es el presupuesto aprobado para el proyecto SAP?,presupuesto,Presupuesto_Proyecto,,mill. COP,
+P08,¿Cuánto se ha ejecutado del proyecto SAP a la fecha?,ejecucion,Real_Acumulado_Proyecto,,mill. COP,
+P09,¿Cuál es el porcentaje de ejecución del proyecto SAP?,ejecucion,Pct_Ejecucion_Proyecto,,%,Error silencioso por filtro no propagado
+P10,¿Cuál es el saldo disponible por categoría?,saldo,Saldo_Disponible,,mill. COP,
+P11,¿Qué categoría tiene mayor ejecución relativa?,ejecucion,Ejecucion_Relativa_Cat,,%,Respuesta tipo lista
+P12,¿Cuál es la proyección de cierre de año?,proyeccion,Proyeccion_Cierre,,mill. COP,
