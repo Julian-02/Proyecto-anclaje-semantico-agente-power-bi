@@ -93,4 +93,4 @@ Uso con fines evaluativos por parte del asesor y la tutora revisora.
 
 - **Autor:** Julián Camilo Restrepo Ángel
 - **Correo institucional:** jcrestrepo (UNAD)
-- **Correo laboral:** juliancamilorestrepo@gmail.com
+- **Correo laboral:** jcrestrepo@fntecnologia.com
