@@ -1,141 +1,96 @@
-# Anclaje Semántico para la Reducción de Errores Lógicos Silenciosos en un Agente Conversacional sobre un Modelo Semántico de Power BI
+# Proyecto de Grado II — UNAD
 
-## Resumen
+**Autor:** Julián Camilo Restrepo Ángel
+**Director:** Luis Ángel Anillo Arrieta
+**Tutora revisora:** Mireya García
+**Universidad:** Universidad Nacional Abierta y a Distancia (UNAD)
+**Especialización:** Ciencia de Datos y Analítica
+**Fecha:** diciembre de 2026
 
-Este repositorio contiene los artefactos académicos desarrollados para el trabajo de grado:
+## Descripción
 
-**"Anclaje Semántico para la Reducción de Errores Lógicos Silenciosos en un Agente Conversacional sobre un Modelo Semántico de Power BI: Un Estudio Piloto Exploratorio"**.
+Repositorio académico del piloto exploratorio sobre un **agente conversacional
+que consulta un modelo semántico de Power BI** y el efecto del **anclaje
+semántico** en la reducción de errores lógicos silenciosos.
 
-El estudio evalúa si la incorporación de un bloque de contexto semántico (Semantic Anchoring) permite disminuir la frecuencia de errores lógicos silenciosos producidos por un agente conversacional que consulta un modelo semántico de Power BI mediante consultas DAX.
+El estudio se ejecuta sobre un **MVP (Minimum Viable Product) con datos
+sintéticos** de estructura equivalente a un tablero empresarial real de
+seguimiento presupuestal. No se emplean cifras operativas de ninguna
+organización.
 
-Un error lógico silencioso ocurre cuando el agente devuelve un valor aparentemente correcto y coherente con la pregunta, pero corresponde a una medida diferente a la solicitada por el usuario.
+## Estructura del repositorio
 
-## Objetivo General
-
-Evaluar el efecto de un bloque de contexto semántico inyectado al prompt de un modelo de lenguaje sobre la corrección del valor de negocio en respuestas generadas contra un modelo semántico de Power BI.
-
-## Arquitectura de la Solución
-
-La solución implementada integra:
-
-- Power BI Semantic Model
-- API Execute Queries de Power BI
-- FastAPI
-- Google Colab
-- Cloudflare Tunnel
-- Microsoft Authentication Library (MSAL)
-- Google Gemini
-- Context Retrieval mediante INFO.VIEW.TABLES
-- Context Retrieval mediante INFO.VIEW.COLUMNS
-- Context Retrieval mediante INFO.VIEW.MEASURES
-
-## Diseño Experimental
-
-Se evaluaron dos condiciones:
-
-### Condición A: Sin Anclaje
-
-El modelo recibe únicamente:
-
-- Pregunta del usuario
-- Metadatos recuperados del modelo semántico
-
-### Condición B: Con Anclaje Semántico
-
-Además de los metadatos, el modelo recibe:
-
-- Descripciones de medidas
-- Sinónimos de negocio
-- Reglas de desambiguación
-
-## Variables
-
-### Variable Independiente
-
-Presencia de anclaje semántico.
-
-### Variable Dependiente
-
-Corrección del valor de negocio entregado al usuario.
-
-## Resultados Principales
-
-### Corrida 1
-
-| Condición | Aciertos |
-|------------|-----------|
-| Sin Anclaje | 1/4 |
-| Con Anclaje | 4/4 |
-
-Se observó una mejora descriptiva en la exactitud de las respuestas cuando se utilizó el anclaje semántico.
-
-## Hallazgos
-
-- Se identificó el fenómeno denominado Error Lógico Silencioso.
-- Las medidas homónimas son una fuente frecuente de ambigüedad semántica.
-- El anclaje semántico parece mejorar la selección de métricas en escenarios ambiguos.
-- La corrección del valor de negocio constituye una métrica complementaria a la exactitud de ejecución utilizada en Text-to-SQL.
-
-## Estructura del Repositorio
-
-```text
+```
 .
 ├── notebooks/
-│   └── Agente_PowerBI_Colab.ipynb
-│
+│   └── Agente_PowerBI_Colab.ipynb        # Cuaderno Google Colab con el agente
 ├── data/
-│   ├── preguntas_evaluacion.csv
-│   ├── resultados_corrida1.csv
-│   └── resultados_corrida2.csv
-│
+│   ├── preguntas_evaluacion.csv          # Conjunto de evaluación (12 preguntas)
+│   ├── resultados_corrida1.csv           # Corrida 1 — línea base (septiembre)
+│   └── resultados_corrida2.csv           # Corrida 2 — con anclaje (diciembre)
 ├── prompts/
-│   └── anclaje_semantico.txt
-│
+│   └── anclaje_semantico.txt             # Bloque literal de anclaje
 ├── docs/
 │   ├── Proyecto_Grado_Julian_Restrepo_FINAL.pdf
-│   └── figuras/
-│
+│   └── figuras/                          # Figuras del documento
 ├── src/
-│   ├── agent/
-│   ├── auth/
-│   ├── dax/
-│   └── evaluation/
-│
+│   ├── agent/                            # Módulos del agente (FastAPI)
+│   ├── auth/                             # Autenticación MSAL Device Code Flow
+│   ├── dax/                              # Medidas y consultas DAX
+│   └── evaluation/                       # Rutinas de evaluación
 └── README.md
 ```
 
-## Requisitos Técnicos
+## Reproducción
 
-- Python 3.13
-- FastAPI
-- Uvicorn
-- MSAL
-- OpenAI SDK
-- Google Gemini API
-- Power BI REST API
-- Cloudflare Tunnel
+1. Clonar el repositorio.
+2. Abrir `notebooks/Agente_PowerBI_Colab.ipynb` en Google Colab.
+3. Configurar las credenciales MSAL y las claves de Google Gemini.
+4. Ejecutar las celdas de configuración y luego la celda de evaluación.
+5. Los resultados se escriben en `data/resultados_corridaN.csv`.
 
-## Reproducibilidad
+## Instrucciones de autenticación
 
-El proyecto utiliza:
+El cuaderno usa **Device Code Flow (MSAL)**. Al ejecutar la celda de
+autenticación, Colab muestra un código y una URL; abrir la URL en el
+navegador, pegar el código y autorizar con la cuenta institucional con
+permisos sobre el modelo semántico del MVP.
 
-- Dataset sintético
-- Modelo semántico reproducible
-- Preguntas de evaluación documentadas
-- Registros completos de ejecución
-- Configuración experimental documentada
+## Modelo de lenguaje
 
-## Limitaciones
+- **Modelo actual:** `gemini-flash-latest` (API Gemini de Google).
+- **Modelo anterior:** `gemini-2.5-flash` (descontinuado en septiembre de 2026).
+- **Nivel:** gratuito (15 req/min, cuota diaria limitada).
+- **Manejo de rate limit:** `time.sleep(5)` entre llamadas y reintentos con
+  backoff al recibir HTTP 429.
 
-- Tamaño muestral reducido.
-- Estudio realizado sobre un único dominio de negocio.
-- Dependencia de servicios externos de LLM.
-- Interrupción de la Corrida 2 por restricciones del proveedor.
+## Taxonomía de errores
 
-## Autor
+Dos ejes de codificación:
+- **Eje de manifestación:** silencioso (sí / no).
+- **Eje de causa técnica:** interpretación errónea de métrica, falla de enlace
+  de esquema, otros.
 
-Julian Camilo Restrepo Angel
+En la Corrida 1 sin anclaje, P02, P03 y P09 son errores silenciosos en el
+eje de manifestación (tres, no dos; ver documento final para la discusión).
 
-Especialización en Ciencia de Datos y Analítica
+## Limitaciones declaradas
 
-Universidad Nacional Abierta y a Distancia (UNAD)
+- Tamaño muestral reducido (cuatro preguntas pareadas en la Corrida 1).
+- Codificación por un único evaluador (sin kappa de Cohen).
+- Repeticiones no independientes (misma sesión del modelo).
+- Cuota diaria del nivel gratuito de Gemini agotada tras 13 ejecuciones.
+- Dos salidas crudas de la Corrida 1 (P01 y P09 con anclaje) no fueron
+  conservadas; declaradas honestamente en la columna *Evidencia* de la
+  Tabla 3 del documento.
+
+## Licencia y uso
+
+Material académico del Proyecto de Grado II de Julián Restrepo en la UNAD.
+Uso con fines evaluativos por parte del asesor y la tutora revisora.
+
+## Contacto
+
+- **Autor:** Julián Camilo Restrepo Ángel
+- **Correo institucional:** jcrestrepo (UNAD)
+- **Correo laboral:** jcrestrepo@fntecnologia.com
